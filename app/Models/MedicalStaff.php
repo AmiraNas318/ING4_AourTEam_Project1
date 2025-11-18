@@ -18,4 +18,14 @@ class MedicalStaff extends Authenticatable
             $this->attributes['password'] = bcrypt($value);
         }
     }
+
+    public function medicalRecords()
+    {
+        return $this->hasMany(MedicalRecord::class, 'medical_staff_id');
+    }
+
+    public function reportedDiagnosticResults()
+    {
+        return $this->hasMany(DiagnosticResult::class, 'reported_by');
+    }
 }

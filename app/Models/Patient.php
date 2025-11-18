@@ -20,4 +20,14 @@ class Patient extends Authenticatable
             $this->attributes['password'] = bcrypt($value);
         }
     }
+
+    public function medicalRecords()
+    {
+        return $this->hasMany(MedicalRecord::class);
+    }
+
+    public function diagnosticResults()
+    {
+        return $this->hasMany(DiagnosticResult::class);
+    }
 }
