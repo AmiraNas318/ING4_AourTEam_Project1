@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->unsignedBigInteger('patient_id');
-            $table->unsignedBigInteger('medical_staff_id');
+            $table->unsignedBigInteger('medical_staff_id')->nullable();
 
             $table->dateTime('visit_date')->nullable();
             $table->json('symptoms')->nullable();
@@ -32,8 +32,6 @@ return new class extends Migration
 
             $table->date('next_follow_up')->nullable();
             $table->text('notes')->nullable();
-
-            $table->timestamps();
 
             // Foreign keys
             $table->foreign('patient_id')->references('id')->on('patients')->onDelete('cascade');
