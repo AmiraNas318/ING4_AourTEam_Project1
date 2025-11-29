@@ -1,0 +1,42 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+# 1. Set up PHP
+- task: UsePythonVersion@0 # (Often included, but you need PHP)
+  inputs:
+    versionSpec: '3.x' 
+    addToPath: true 
+
+- task: UseRubyVersion@0 # (Ignore these defaults, look for PHP task or script)
+# ... The default PHP template is often just a script script. Replace with:
+
+- script: |
+    sudo update-alternatives --set php /usr/bin/php8.2
+    php -version
+  displayName: 'Set PHP Version'
+
+# 2. Install Backend Dependencies
+- script: |
+    composer install --no-interaction --prefer-dist
+  displayName: 'Composer Install'
+
+# 3. Setup Environment
+- script: |
+    cp .env.example .env
+    php artisan key:generate
+  displayName: 'Setup .env'
+
+# 4. Install Frontend Dependencies (Node.js)
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x' # Choose your node version
+  displayName: 'Install Node.js'
+
+- script: |
+    npm install
+    npm run build
+  displayName: 'Build Frontend Assets'
